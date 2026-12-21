@@ -39,4 +39,20 @@ Currently under development.
 
 ## Development Duration
 
-4 Weeks
+20 working days (4 weeks). Follow the day-by-day plan in
+[`docs/13-project-management/development-roadmap.md`](docs/13-project-management/development-roadmap.md)
+and [`docs/13-project-management/task-breakdown.md`](docs/13-project-management/task-breakdown.md).
+
+## Backend quick start
+
+From the `backend` directory, install dependencies and start the API:
+
+```powershell
+npm install
+npm run dev
+```
+
+The local configuration is documented in `backend/.env.example`. The liveness
+endpoint is `http://localhost:3000/health/live`; readiness is
+`http://localhost:3000/health/ready` and requires PostgreSQL and Redis to be
+available. Local dependency setup is part of Day 2.
