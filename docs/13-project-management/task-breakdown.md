@@ -23,7 +23,7 @@ plan.
 | 12 | `feat: add reservation and checkout UI` | `test: verify customer purchase flow and failures` |
 | 13 | `feat: add admin inventory and monitoring views` | `test: verify admin-only UI and API actions` |
 | 14 | `test: scaffold Maven Selenium TestNG suite` | `test: add browser smoke test and report output` |
-| 15 | `test: add Selenium customer journey coverage` | `test: add sanitized browser failure evidence` |
+| 15 | `test: add Selenium customer journey and browser coverage` | `test: add Postman API collection and responsive checks` |
 | 16 | `test: add k6 normal-load scenario and thresholds` | `docs: record repeatable load baseline` |
 | 17 | `test: add k6 stress spike and soak scenarios` | `docs: record performance runbook and report format` |
 | 18 | `test: complete API integration and concurrency regression` | `docs: publish final test evidence and known limitations` |
@@ -39,6 +39,13 @@ the day's acceptance contract. Before marking a day done:
 - [ ] Add/adjust focused automated tests for behavior changed that day.
 - [ ] Run those tests and any relevant build/lint checks; record command,
   result, and environment.
+- [ ] For frontend work, verify phone (390x844), tablet (768x1024), and
+  laptop (1366x768) layouts, plus critical flows on Chrome, Firefox, and Edge.
+  Record Safari/iOS or real-device testing as unverified if that environment
+  is unavailable.
+- [ ] For API work, run the focused Jest/Supertest suite and the relevant
+  Postman collection (locally or with Newman); keep credentials in local-only
+  environment files and never commit them.
 - [ ] Review the diff for secrets, unrelated edits, and generated files.
 - [ ] Save sanitized, useful reports/evidence under `reports/` when applicable.
 - [ ] Write down blockers, failed checks, and unresolved limitations.
@@ -53,6 +60,8 @@ the day's acceptance contract. Before marking a day done:
 - **Jest + Supertest:** backend unit and HTTP/API tests.
 - **Selenium + TestNG + Maven:** Java-based browser automation in
   `automation/ui-tests/`; it drives the browser and verifies user flows.
+- **Postman + Newman:** HTTP API workflow and contract checks in
+  `tests/api/postman/`; complements, but does not replace, Jest/Supertest.
 - **k6:** API load/performance scenarios in `tests/performance/`. Keep load,
   stress, spike, and soak runs separate so the report states which profile ran.
 

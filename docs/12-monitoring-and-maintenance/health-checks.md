@@ -10,12 +10,21 @@ The API exposes separate liveness and readiness endpoints:
   dependency without exposing connection details.
 
 The default local endpoints are PostgreSQL on `localhost:5432` and Redis on
-`localhost:6379`. They can be overridden with `DATABASE_URL` and `REDIS_URL`.
-Values in `backend/.env.example` are for local development only. Never commit
-real credentials.
+`localhost:6379`. Start both with
+`docker compose -f infrastructure/docker/docker-compose.dev.yml up -d` from
+the repository root. They can be overridden with `DATABASE_URL` and
+`REDIS_URL`. Values in `backend/.env.example` are for local development only.
+Never commit real credentials.
 
 Start the API from the `backend` directory with `npm run dev` (development)
 or `npm start`. Check liveness at `http://localhost:3000/health/live` and
-readiness at `http://localhost:3000/health/ready`. Readiness remains `503`
-until the dependencies are available; local dependency orchestration is
-scheduled for Day 2.
+readiness at `http://localhost:3000/health/ready`. Readiness remains `503` until the dependencies are available, and identifies an
+unavailable PostgreSQL service as `checks.database: "unavailable"` without
+exposing connection details.
+
+Apply pending PostgreSQL schema migrations from the `backend` directory with
+`npm run db:migrate`. Applied migration versions are recorded in
+`schema_migrations`; each migration runs transactionally.
+
+The Compose credentials are for local development only, and the database and
+Redis ports bind to the local machine interface.

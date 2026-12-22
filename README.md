@@ -45,14 +45,23 @@ and [`docs/13-project-management/task-breakdown.md`](docs/13-project-management/
 
 ## Backend quick start
 
-From the `backend` directory, install dependencies and start the API:
+Start the local PostgreSQL and Redis services from the repository root:
+
+```powershell
+docker compose -f infrastructure/docker/docker-compose.dev.yml up -d
+```
+
+Then, from the `backend` directory, install dependencies, apply the database
+migrations, and start the API:
 
 ```powershell
 npm install
+npm run db:migrate
 npm run dev
 ```
 
 The local configuration is documented in `backend/.env.example`. The liveness
 endpoint is `http://localhost:3000/health/live`; readiness is
 `http://localhost:3000/health/ready` and requires PostgreSQL and Redis to be
-available. Local dependency setup is part of Day 2.
+available. Stop the local services with
+`docker compose -f infrastructure/docker/docker-compose.dev.yml down`.

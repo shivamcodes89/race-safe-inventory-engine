@@ -41,6 +41,20 @@ describe('health endpoints', () => {
     });
     expect(JSON.stringify(response.body)).not.toContain('password');
   });
+
+  test('readiness identifies PostgreSQL as unavailable', async () => {
+    const app = createApp({
+      database: () => Promise.reject(new Error('connection refused')),
+      redis: async () => {},
+    });
+
+    await request(app)
+      .get('/health/ready')
+      .expect(503, {
+        status: 'not_ready',
+        checks: { database: 'unavailable', redis: 'ok' },
+      });
+  });
 });
 
 describe('HTTP error responses', () => {
