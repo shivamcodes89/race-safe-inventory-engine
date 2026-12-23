@@ -18,4 +18,13 @@ describe('environment configuration', () => {
       }),
     ).toThrow(/PORT.*DATABASE_URL/);
   });
+
+  test('rejects the local development JWT secret in production', () => {
+    expect(() =>
+      validateEnv({
+        NODE_ENV: 'production',
+        JWT_SECRET: 'local-development-only-secret-change-before-deploy',
+      }),
+    ).toThrow(/JWT_SECRET must be set in production/);
+  });
 });

@@ -25,6 +25,12 @@ application backend in Java to use those test tools.
   second run correctly made no changes. The readiness test confirms a failed
   PostgreSQL check returns `503` with the database marked unavailable. All
   backend tests pass (9 tests); no commits were created.
+- **Day 3 — implementation and verification complete; owner commits pending.**
+  Customer registration, administrator-protected registration, password
+  hashing, JWT login, and role authorization are implemented. Focused
+  authentication and the complete backend suite pass (14 tests); production
+  configuration rejects the local JWT secret. Initial administrator
+  provisioning is an operator-only database action. No commits were created.
 
 ## Daily milestones
 

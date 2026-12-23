@@ -65,3 +65,18 @@ endpoint is `http://localhost:3000/health/live`; readiness is
 `http://localhost:3000/health/ready` and requires PostgreSQL and Redis to be
 available. Stop the local services with
 `docker compose -f infrastructure/docker/docker-compose.dev.yml down`.
+
+## Authentication API
+
+- `POST /api/auth/register` creates a customer account.
+- `POST /api/auth/login` returns a one-hour JWT and the user's public profile.
+- `GET /api/auth/me` returns the identity and role from a valid bearer token.
+- `POST /api/auth/admins` creates an administrator and requires an existing
+  administrator's bearer token.
+
+For initial setup, create a customer account and have a trusted database
+operator promote that account to `admin`; public registration never accepts a
+role. Subsequent administrator accounts can then be created through the
+protected endpoint. Send tokens as `Authorization: Bearer <token>`. Set
+`JWT_SECRET` to a unique secret of at least 32 characters in production; the
+development default is rejected when `NODE_ENV=production`.
