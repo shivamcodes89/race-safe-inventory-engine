@@ -8,6 +8,7 @@ const { checkRedis } = require('./src/config/redis');
 const logger = require('./src/config/logger');
 const errorMiddleware = require('./src/middlewares/error.middleware');
 const { env } = require('./src/config/env');
+const authRoutes = require('./src/routes/auth.routes');
 
 function createApp(
   checks = {
@@ -27,6 +28,8 @@ function createApp(
       genReqId: () => randomUUID(),
     }),
   );
+
+  app.use('/api/auth', authRoutes);
 
   app.get('/health/live', (req, res) => {
     res.status(200).json({ status: 'ok' });
