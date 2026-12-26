@@ -66,6 +66,19 @@ endpoint is `http://localhost:3000/health/live`; readiness is
 available. Stop the local services with
 `docker compose -f infrastructure/docker/docker-compose.dev.yml down`.
 
+## Frontend catalogue
+
+With the backend and its database running, start the React catalogue from the
+`frontend` directory:
+
+```powershell
+npm install
+npm run dev
+```
+
+The catalogue reads active products from `http://localhost:3000/api/products`.
+Set `VITE_API_BASE_URL` to a different API base URL when needed.
+
 ## Authentication API
 
 - `POST /api/auth/register` creates a customer account.
