@@ -31,6 +31,21 @@ application backend in Java to use those test tools.
   authentication and the complete backend suite pass (14 tests); production
   configuration rejects the local JWT secret. Initial administrator
   provisioning is an operator-only database action. No commits were created.
+- **Day 4 — implementation complete; live database verification pending.**
+  Product listing/detail, administrator-only create/update/disable APIs, atomic
+  product plus inventory creation, validation, and a responsive searchable
+  catalogue are implemented. Backend tests pass; frontend build and lint pass;
+  the catalogue was checked at phone, tablet, and laptop widths using a
+  controlled API response. PostgreSQL-backed migration/API verification is
+  pending because the local Docker Engine is unavailable. No commits were
+  created.
+- **Day 5 — implementation complete; live database verification pending.**
+  Administrator stock reads/adjustments and paginated movement history are
+  implemented. Adjustments lock the inventory row, preserve reserved stock,
+  and write inventory plus immutable movement history in one transaction.
+  Focused and full backend tests pass. Migration `002_stock_movements.sql`
+  could not be applied locally because the Docker Engine is unavailable. No
+  commits were created.
 
 ## Daily milestones
 
