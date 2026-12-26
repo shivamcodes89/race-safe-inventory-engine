@@ -9,6 +9,8 @@ const logger = require('./src/config/logger');
 const errorMiddleware = require('./src/middlewares/error.middleware');
 const { env } = require('./src/config/env');
 const authRoutes = require('./src/routes/auth.routes');
+const inventoryRoutes = require('./src/routes/inventory.routes');
+const productRoutes = require('./src/routes/product.routes');
 
 function createApp(
   checks = {
@@ -30,6 +32,8 @@ function createApp(
   );
 
   app.use('/api/auth', authRoutes);
+  app.use('/api/products', productRoutes);
+  app.use('/api/inventory', inventoryRoutes);
 
   app.get('/health/live', (req, res) => {
     res.status(200).json({ status: 'ok' });
